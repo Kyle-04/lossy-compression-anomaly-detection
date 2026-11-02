@@ -1,0 +1,6 @@
+[submodule "external/OmniAnomaly"]
+	path = external/OmniAnomaly
+	url = https://github.com/NetManAIOps/OmniAnomaly.git
+[submodule "external/GDN"]
+	path = external/GDN
+	url = https://github.com/d-ailin/GDN.git
