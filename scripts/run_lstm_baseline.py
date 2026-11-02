@@ -52,7 +52,7 @@ DATA_ROOT = (
 RESULT_ROOT = (
     PROJECT_ROOT
     / "results"
-    / "lstm_ed_swat_baseline"
+    / "baseline"
 )
 
 SEED = 42
@@ -459,12 +459,21 @@ def dynamic_gaussian_scores(
     )
 
 
-def main():
+def run_experiment(
+    train_df,
+    test_df,
+    result_root,
+    condition_name,
+):
     set_seed(
         SEED
     )
 
-    RESULT_ROOT.mkdir(
+    result_root = Path(
+        result_root
+    )
+
+    result_root.mkdir(
         parents=True,
         exist_ok=True,
     )
@@ -476,18 +485,15 @@ def main():
     )
 
     print(
+        f"Condition: {condition_name}"
+    )
+
+    print(
         f"Device: {device}"
     )
 
-    train_df = pd.read_csv(
-        DATA_ROOT
-        / "train.csv"
-    )
-
-    test_df = pd.read_csv(
-        DATA_ROOT
-        / "test.csv"
-    )
+    train_df = train_df.copy()
+    test_df = test_df.copy()
 
     labels = (
         test_df.pop(
@@ -602,7 +608,7 @@ def main():
     criterion = nn.MSELoss()
 
     model_path = (
-        RESULT_ROOT
+        result_root
         / "best_model.pt"
     )
 
@@ -973,6 +979,10 @@ def main():
         runtime
     )
 
+    metrics[
+        "condition"
+    ] = condition_name
+
     print()
     print(
         "=========================** Result **============================"
@@ -994,15 +1004,36 @@ def main():
             )
 
     with open(
-        RESULT_ROOT
+        result_root
         / "metrics.json",
         "w",
     ) as file:
-        json.dump(
+                json.dump(
             metrics,
             file,
             indent=2,
         )
+
+    return metrics
+
+
+def main():
+    train_df = pd.read_csv(
+        DATA_ROOT
+        / "train.csv"
+    )
+
+    test_df = pd.read_csv(
+        DATA_ROOT
+        / "test.csv"
+    )
+
+    run_experiment(
+        train_df=train_df,
+        test_df=test_df,
+        result_root=RESULT_ROOT,
+        condition_name="raw",
+    )
 
 
 if __name__ == "__main__":

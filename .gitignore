@@ -30,3 +30,5 @@ results/**/*.npz
 
 data/SWaT/*.xlsx
 data/SWaT/*.csv
+data/SWaT/processed/*.csv
+results/
