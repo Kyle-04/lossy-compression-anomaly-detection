@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+.venv/
+venv/
+env/
+.conda/
+.git/
+data/
+results/kpi/
+*.log
+*.tmp
+*.bak
+*.zip

@@ -1,29 +1,35 @@
+# Python and local environments
 __pycache__/
 *.py[cod]
-*.pyo
-
 .ipynb_checkpoints/
-
 .vscode/
-
 .venv/
 venv/
 env/
 .conda/
+.env
+.env.*
+!.env.example
 
+# OS files
 .DS_Store
 Thumbs.db
 
+# Research data and intermediate artifacts
 data/KPI/
+results/*
+!results/tables/
+results/tables/*
+!results/tables/*.csv
 
-results/
-
+# External model artifacts
 external/OmniAnomaly/model/
 external/OmniAnomaly/result/
 external/OmniAnomaly/processed/
 
+# Temporary files
 *.log
 *.tmp
 *.bak
-
 *.zip
+project_structure.txt
