@@ -79,3 +79,7 @@ Raw datasets and individual experiment outputs are excluded from Git.
 ## Data Source
 
 [2018 AIOps Challenge KPI Anomaly Detection Dataset](https://github.com/NetManAIOps/KPI-Anomaly-Detection)
+
+## Research Paper
+
+[The Impact of Lossy Time-Series Compression on Anomaly Detection in Operational KPI Telemetry](Research_Paper.pdf)
